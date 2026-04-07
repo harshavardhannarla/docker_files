@@ -1,0 +1,24 @@
+services:
+  monitoring-glances:
+    container_name: monitoring-glances
+    image: nicolargo/glances:latest-full
+    restart: always
+    ports:
+    - 61208:61208
+    - 61209:61209
+    environment:
+      - "GLANCES_OPT=-w"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      # - /run/user/1000/podman/podman.sock:/run/user/1000/podman/podman.sock:ro
+      - /etc/os-release:/etc/os-release:ro
+    pid: host
+    labels:
+      tsdproxy.enable: "true"
+      tsdproxy.name: "monitor"
+      tsdproxy.container_port: 61208
+
+networks:
+  default:
+    external: true
+    name: docker-network

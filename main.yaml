@@ -1,0 +1,18 @@
+include:
+  - apps.yaml
+  - glances.yaml
+  - immich.yaml
+  - nginx-portainer.yaml
+  - telegram-downloader.yaml
+  - tsd-proxy.yaml
+  - file-stash.yaml
+  - n8n.yaml
+  - watchtower.yaml
+  - tsd-proxy.yaml
+  - linkwarden.yaml
+  # - pi-hole.yaml
+  # - paperless-ngx.yaml
+  # - ladder.yaml
+  # - the-arrs.yaml
+
+

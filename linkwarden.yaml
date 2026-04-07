@@ -1,0 +1,45 @@
+services:
+  linkwardern_postgres:
+    container_name: linkwardern_postgres
+    image: postgres:16-alpine
+    environment:
+     - POSTGRES_PASSWORD=${LINKWARDEN_POSTGRES_PASSWORD}
+    restart: always
+    volumes:
+      - ${LINKWARDEN_DATA_DIR}/pgdata:/var/lib/postgresql/data
+  linkwarden:
+    container_name: linkwarden
+    environment:
+      - DATABASE_URL=postgresql://postgres:${LINKWARDEN_POSTGRES_PASSWORD}@linkwardern_postgres:5432/postgres
+      - NEXTAUTH_URL=http://localhost:5679/api/v1/auth
+      - NEXTAUTH_SECRET=${LINKWARDEN_NEXTAUTH_SECRET}
+      - CUSTOM_OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta
+      - OPENAI_MODEL=gemini-2.5-flash-preview-09-2025
+      - OPENAI_API_KEY=${LINKWARDEN_GEMINI_AI_STUDIO_API_KEY}
+      - NEXT_PUBLIC_DISABLE_REGISTRATION=true
+    restart: always
+    image: ghcr.io/linkwarden/linkwarden:latest
+    ports:
+      - 5679:3000
+    volumes:
+      - ${LINKWARDEN_DATA_DIR}/data:/data/data
+    depends_on:
+      - linkwardern_postgres
+      - meilisearch
+    labels:
+      tsdproxy.enable: "true"
+      tsdproxy.name: "bookmark"
+      tsdproxy.container_port: 3000
+  meilisearch:
+    container_name: linkwarden_meilisearch
+    image: getmeili/meilisearch:v1.12.8
+    restart: always
+    environment:
+      - MEILI_MASTER_KEY=${LINKWARDEN_MEILI_MASTER_KEY}
+    volumes:
+      - ${LINKWARDEN_DATA_DIR}/meili_data:/meili_data
+
+networks:
+  default:
+    external: true
+    name: docker-network

@@ -1,0 +1,28 @@
+services:
+    n8n:
+      container_name: n8n
+      image: docker.n8n.io/n8nio/n8n
+      restart: always
+      ports:
+        - 5678:5678
+      environment:
+        - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
+        - N8N_HOST=${N8N_HOST}
+        - N8N_PORT=5678
+        - N8N_RUNNERS_ENABLED=true
+        - NODE_ENV=production
+        - WEBHOOK_URL=${WEBHOOK_URL}
+        - N8N_PROTOCOL=https
+        - GENERIC_TIMEZONE=${GENERIC_TIMEZONE}
+        - TZ=${GENERIC_TIMEZONE}
+        - N8N_DEFAULT_BINARY_DATA_MODE=filesystem
+      volumes:
+        - n8n_data:/home/node/.n8n
+        - ${N8N_DATA_DIR}:/files
+      labels:
+        tsdproxy.enable: "true"
+        tsdproxy.name: "n8n"
+        tsdproxy.container_port: 5678
+
+volumes:
+  n8n_data:

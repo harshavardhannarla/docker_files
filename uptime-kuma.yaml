@@ -1,0 +1,21 @@
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    container_name: uptime-kuma
+    restart: always
+    ports:
+      - "3001:3001"
+    volumes:
+      - uptime-kuma:/app/data
+    labels:
+      tsdproxy.enable: "true"
+      tsdproxy.name: "pdf"
+      tsdproxy.container_port: 8080
+
+volumes:
+  uptime-kuma:
+
+networks:
+  default:
+    external: true
+    name: docker-network
