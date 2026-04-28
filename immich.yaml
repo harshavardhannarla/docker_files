@@ -10,6 +10,10 @@ name: immich
 
 services:
   immich-server:
+    deploy:
+        resources:
+          limits:
+            memory: 5g
     container_name: immich_server
     image: ghcr.io/immich-app/immich-server:${IMMICH_VERSION:-release}
     # extends:
@@ -43,6 +47,10 @@ services:
       tsdproxy.container_port: 2283
 
   immich-machine-learning:
+    deploy:
+        resources:
+          limits:
+            memory: 5g
     container_name: immich_machine_learning
     # For hardware acceleration, add one of -[armnn, cuda, openvino] to the image tag.
     # Example tag: ${IMMICH_VERSION:-release}-cuda
@@ -66,6 +74,10 @@ services:
     restart: always
 
   database:
+    deploy:
+        resources:
+          limits:
+            memory: 5g
     container_name: immich_postgres
     image: docker.io/tensorchord/pgvecto-rs:pg14-v0.2.0@sha256:90724186f0a3517cf6914295b5ab410db9ce23190a2d9d0b9dd6463e3fa298f0
     environment:
