@@ -7,6 +7,3 @@ include:
   - tsd-proxy.yaml
   - watchtower.yaml
   - linkwarden.yaml
-  # - pi-hole.yaml
-  # - ladder.yaml
-  # - the-arrs.yaml
