@@ -41,10 +41,6 @@ services:
     restart: always
     healthcheck:
       disable: false
-    labels:
-      tsdproxy.enable: "true"
-      tsdproxy.name: "photos"
-      tsdproxy.container_port: 2283
 
   immich-machine-learning:
     deploy:

@@ -14,10 +14,6 @@ services:
       - DOCKER_ENABLE_SECURITY=false
       - INSTALL_BOOK_AND_ADVANCED_HTML_OPS=false
       - LANGS=en_GB
-    labels:
-      tsdproxy.enable: "true"
-      tsdproxy.name: "pdf"
-      tsdproxy.container_port: 8080
   homepage:
     image: ghcr.io/gethomepage/homepage:latest
     container_name: homepage
@@ -28,13 +24,9 @@ services:
       - ${HOMEPAGE_DATA_DIR}/config:/app/config # Make sure your local config directory exists
       - /var/run/docker.sock:/var/run/docker.sock # (optional) For docker integrations, see alternative methods
     environment:
-      HOMEPAGE_ALLOWED_HOSTS: "*"
+      HOMEPAGE_ALLOWED_HOSTS: "homelab.tail83bcc.ts.net,homelab.tail83bcc.ts.net:3123,homelab:3123,localhost:3123,192.168.68.109:3123"
       PUID: 1000
       PGID: 988
-    labels:
-      tsdproxy.enable: "true"
-      tsdproxy.name: "home"
-      tsdproxy.container_port: 3000
 
   omni-tools:
     image: iib0011/omni-tools:latest
@@ -42,23 +34,15 @@ services:
     restart: unless-stopped
     ports:
       - 8086:80
-    labels:
-      tsdproxy.enable: "true"
-      tsdproxy.name: "tools"
-      tsdproxy.container_port: 80
 
   uptime-kuma:
-    image: louislam/uptime-kuma:1
+    image: louislam/uptime-kuma:2.5.9
     container_name: uptime-kuma
     restart: always
     ports:
       - "3124:3001"
     volumes:
       - uptime-kuma:/app/data
-    labels:
-      tsdproxy.enable: "true"
-      tsdproxy.name: "network"
-      tsdproxy.container_port: 3001
 
 
 volumes:

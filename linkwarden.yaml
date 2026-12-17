@@ -26,10 +26,6 @@ services:
     depends_on:
       - linkwardern_postgres
       - meilisearch
-    labels:
-      tsdproxy.enable: "true"
-      tsdproxy.name: "bookmark"
-      tsdproxy.container_port: 3000
   meilisearch:
     container_name: linkwarden_meilisearch
     image: getmeili/meilisearch:v1.12.8

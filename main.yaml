@@ -4,6 +4,5 @@ include:
   - immich.yaml
   - nginx-portainer.yaml
   - telegram-downloader.yaml
-  - tsd-proxy.yaml
   - watchtower.yaml
   - linkwarden.yaml

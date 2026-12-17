@@ -13,10 +13,6 @@ services:
       # - /run/user/1000/podman/podman.sock:/run/user/1000/podman/podman.sock:ro
       - /etc/os-release:/etc/os-release:ro
     pid: host
-    labels:
-      tsdproxy.enable: "true"
-      tsdproxy.name: "monitor"
-      tsdproxy.container_port: 61208
 
 networks:
   default:
